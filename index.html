@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Khanittha Setnusat | Portfolio</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:'Poppins', sans-serif;
+      background: linear-gradient(to bottom right, #f8f4ff, #f3e8ff);
+      color:#4b3f5c;
+      line-height:1.7;
+    }
+
+    a{
+      text-decoration:none;
+      color:inherit;
+    }
+
+    .container{
+      width:90%;
+      max-width:1200px;
+      margin:auto;
+    }
+
+    /* NAVBAR */
+    nav{
+      width:100%;
+      padding:20px 0;
+      position:sticky;
+      top:0;
+      z-index:1000;
+      background:rgba(255,255,255,0.7);
+      backdrop-filter:blur(10px);
+      border-bottom:1px solid rgba(180,150,220,0.2);
+    }
+
+    .nav-content{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    .logo{
+      font-size:1.5rem;
+      font-weight:700;
+      color:#8b5fbf;
+    }
+
+    .nav-links{
+      display:flex;
+      gap:25px;
+    }
+
+    .nav-links a{
+      font-weight:500;
+      transition:0.3s;
+    }
+
+    .nav-links a:hover{
+      color:#b084f5;
+    }
+
+    /* HERO */
+    .hero{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:80px 0;
+    }
+
+    .hero-content{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:50px;
+      align-items:center;
+    }
+
+    .hero-text h1{
+      font-size:4rem;
+      color:#7a52b3;
+      margin-bottom:15px;
+      line-height:1.1;
+    }
+
+    .hero-text p{
+      font-size:1.2rem;
+      color:#6d6280;
+      margin-bottom:30px;
+    }
+
+    .hero-btn{
+      display:inline-block;
+      padding:14px 30px;
+      background:#c7a6ff;
+      color:white;
+      border-radius:30px;
+      transition:0.3s;
+      box-shadow:0 10px 20px rgba(180,132,245,0.3);
+    }
+
+    .hero-btn:hover{
+      background:#b58df8;
+      transform:translateY(-3px);
+    }
+
+    .hero-image{
+      text-align:center;
+    }
+
+    .hero-image img{
+      width:100%;
+      max-width:420px;
+      border-radius:30px;
+      box-shadow:0 15px 30px rgba(0,0,0,0.15);
+      border:6px solid rgba(255,255,255,0.8);
+    }
+
+    /* SECTION */
+    section{
+      padding:100px 0;
+    }
+
+    .section-title{
+      text-align:center;
+      margin-bottom:60px;
+    }
+
+    .section-title h2{
+      font-size:2.5rem;
+      color:#7a52b3;
+      margin-bottom:10px;
+    }
+
+    .section-title p{
+      color:#8a7f9e;
+    }
+
+    /* ABOUT */
+    .about-box{
+      background:white;
+      padding:45px;
+      border-radius:25px;
+      box-shadow:0 10px 30px rgba(180,150,220,0.15);
+    }
+
+    .about-box p{
+      margin-bottom:20px;
+      color:#5f5670;
+    }
+
+    /* PROJECTS */
+    .projects-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));
+      gap:30px;
+    }
+
+    .project-card{
+      background:white;
+      border-radius:25px;
+      overflow:hidden;
+      box-shadow:0 10px 25px rgba(180,150,220,0.15);
+      transition:0.3s;
+    }
+
+    .project-card:hover{
+      transform:translateY(-8px);
+    }
+
+    .project-image{
+      height:220px;
+      background:#eadcff;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:#8d6bc7;
+      font-size:1.1rem;
+      font-weight:600;
+    }
+
+    .project-content{
+      padding:25px;
+    }
+
+    .project-content h3{
+      margin-bottom:10px;
+      color:#7a52b3;
+    }
+
+    /* SKILLS */
+    .skills-container{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:30px;
+    }
+
+    .skill{
+      margin-bottom:25px;
+    }
+
+    .skill-header{
+      display:flex;
+      justify-content:space-between;
+      margin-bottom:10px;
+      font-weight:500;
+    }
+
+    .skill-bar{
+      width:100%;
+      height:14px;
+      background:#e8dcfa;
+      border-radius:20px;
+      overflow:hidden;
+    }
+
+    .skill-fill{
+      height:100%;
+      border-radius:20px;
+      background:linear-gradient(to right, #b68cff, #d7c0ff);
+    }
+
+    /* CONTACT */
+    .contact-box{
+      background:white;
+      padding:50px;
+      border-radius:25px;
+      text-align:center;
+      box-shadow:0 10px 30px rgba(180,150,220,0.15);
+    }
+
+    .contact-item{
+      margin:20px 0;
+      font-size:1.1rem;
+    }
+
+    .contact-item span{
+      font-weight:600;
+      color:#7a52b3;
+    }
+
+    /* FOOTER */
+    footer{
+      text-align:center;
+      padding:30px 0;
+      color:#8a7f9e;
+      font-size:0.95rem;
+    }
+
+    /* RESPONSIVE */
+    @media(max-width:900px){
+      .hero-content{
+        grid-template-columns:1fr;
+        text-align:center;
+      }
+
+      .hero-text h1{
+        font-size:3rem;
+      }
+
+      .skills-container{
+        grid-template-columns:1fr;
+      }
+
+      .nav-content{
+        flex-direction:column;
+        gap:15px;
+      }
+    }
+
+    @media(max-width:600px){
+      .hero-text h1{
+        font-size:2.4rem;
+      }
+
+      .section-title h2{
+        font-size:2rem;
+      }
+
+      .about-box,
+      .contact-box{
+        padding:30px;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="container nav-content">
+      <div class="logo">Khanittha</div>
+
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-content">
+
+      <div class="hero-text">
+        <h1>Khanittha<br>Setnusat</h1>
+
+        <p>
+          English Teaching student passionate about Teaching Business
+        </p>
+
+        <a href="#contact" class="hero-btn">Contact Me</a>
+      </div>
+
+      <div class="hero-image">
+        <img src="https://i.imgur.com/WK5M5R8.jpeg" alt="Khanittha Portfolio Image">
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container">
+
+      <div class="section-title">
+        <h2>About Me</h2>
+        <p>Get to know me more</p>
+      </div>
+
+      <div class="about-box">
+        <p>
+          Hello! I am a student who enjoys learning about communication, marketing, language, and creativity. I like turning complex ideas into simple and easy-to-understand content. I enjoy creating presentations, designs, and visual content that are clean, clear, and interesting.
+        </p>
+
+        <p>
+          I am also interested in teaching and creating learning materials for children, especially in English and basic education. I believe good communication can help people learn better and connect with each other more easily.
+        </p>
+
+        <p>
+          I enjoy both creative and analytical work. I pay attention to details and like making projects that are simple but meaningful. I also enjoy exploring topics about society, literature, emotions, and human perspectives because they help me understand people and the world around me.
+        </p>
+
+        <p>
+          For me, self-improvement is not only about gaining skills, but also about learning new ideas and growing through everyday experiences.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="container">
+
+      <div class="section-title">
+        <h2>Projects</h2>
+        <p>Some of my creative works</p>
+      </div>
+
+      <div class="projects-grid">
+
+        <div class="project-card">
+          <div class="project-image">
+            Placeholder Project Image
+          </div>
+
+          <div class="project-content">
+            <h3>English Learning Materials</h3>
+            <p>
+              Designed simple and engaging English learning worksheets and visual materials for beginner students and children.
+            </p>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-image">
+            Placeholder Project Image
+          </div>
+
+          <div class="project-content">
+            <h3>Creative Presentation Design</h3>
+            <p>
+              Created pastel-themed presentation slides focused on communication, education, and business-related topics.
+            </p>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-image">
+            Placeholder Project Image
+          </div>
+
+          <div class="project-content">
+            <h3>Educational Content Project</h3>
+            <p>
+              Developed easy-to-understand educational content combining language, creativity, and visual storytelling.
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="container">
+
+      <div class="section-title">
+        <h2>Skills</h2>
+        <p>My professional abilities</p>
+      </div>
+
+      <div class="skills-container">
+
+        <div>
+
+          <div class="skill">
+            <div class="skill-header">
+              <span>English Communication</span>
+              <span>90%</span>
+            </div>
+
+            <div class="skill-bar">
+              <div class="skill-fill" style="width:90%;"></div>
+            </div>
+          </div>
+
+          <div class="skill">
+            <div class="skill-header">
+              <span>Presentation Design</span>
+              <span>85%</span>
+            </div>
+
+            <div class="skill-bar">
+              <div class="skill-fill" style="width:85%;"></div>
+            </div>
+          </div>
+
+          <div class="skill">
+            <div class="skill-header">
+              <span>Teaching Skills</span>
+              <span>88%</span>
+            </div>
+
+            <div class="skill-bar">
+              <div class="skill-fill" style="width:88%;"></div>
+            </div>
+          </div>
+
+        </div>
+
+        <div>
+
+          <div class="skill">
+            <div class="skill-header">
+              <span>Creative Thinking</span>
+              <span>92%</span>
+            </div>
+
+            <div class="skill-bar">
+              <div class="skill-fill" style="width:92%;"></div>
+            </div>
+          </div>
+
+          <div class="skill">
+            <div class="skill-header">
+              <span>Content Creation</span>
+              <span>80%</span>
+            </div>
+
+            <div class="skill-bar">
+              <div class="skill-fill" style="width:80%;"></div>
+            </div>
+          </div>
+
+          <div class="skill">
+            <div class="skill-header">
+              <span>Communication & Teamwork</span>
+              <span>87%</span>
+            </div>
+
+            <div class="skill-bar">
+              <div class="skill-fill" style="width:87%;"></div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+
+      <div class="section-title">
+        <h2>Contact</h2>
+        <p>Feel free to connect with me</p>
+      </div>
+
+      <div class="contact-box">
+
+        <div class="contact-item">
+          <span>Email:</span>
+          Tar00Tar47@gmail.com
+        </div>
+
+        <div class="contact-item">
+          <span>LinkedIn:</span>
+          Tar0000
+        </div>
+
+        <div class="contact-item">
+          <span>Instagram:</span>
+          Tar_Tar
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    © 2025 Khanittha Setnusat | Personal Portfolio Landing Page
+  </footer>
+
+</body>
+</html>
